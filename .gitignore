@@ -1,0 +1,17 @@
+# Local secrets and runtime data
+deploy/.env
+deploy/.env.*
+!deploy/.env.example
+deploy/data/
+deploy/zdrive-linux-*
+
+# Local build outputs & release bundles
+dist/
+*.tar.gz
+*.zip
+*.bak
+
+# Local showcase / OS clutter
+website/
+.DS_Store
+._*

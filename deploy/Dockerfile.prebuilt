@@ -1,0 +1,16 @@
+# Low-RAM server fallback: uses locally cross-compiled Linux x86_64 static binary (no Go compile on server)
+FROM alpine:3.21
+
+RUN apk add --no-cache tzdata && mkdir -p /data
+ENV TZ=Asia/Shanghai
+
+COPY deploy/zdrive-linux-amd64 /usr/local/bin/zdrive
+RUN chmod +x /usr/local/bin/zdrive
+
+EXPOSE 8080
+VOLUME ["/data"]
+
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+    CMD ["/usr/local/bin/zdrive", "-healthcheck"]
+
+ENTRYPOINT ["/usr/local/bin/zdrive"]

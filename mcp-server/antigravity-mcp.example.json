@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "zdrive": {
+      "command": "node",
+      "args": [
+        "/path/to/zdrive/mcp-server/index.mjs"
+      ],
+      "env": {
+        "ZDRIVE_URL": "https://drive.example.com",
+        "ZDRIVE_ADMIN_PATH": "/_adm_REPLACE_WITH_YOUR_ADMIN_PATH",
+        "ZDRIVE_ADMIN_SECRET": "REPLACE_WITH_64_HEX_CHARS_256BIT_MASTER_KEY"
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+services:
+  zdrive:
+    container_name: zdrive
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      # 如服务器内存 <= 1GB 且已用本机脚本预编译二进制，可将上一行改为：
+      # dockerfile: deploy/Dockerfile.prebuilt
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      # 仅绑定宿主机回环地址，强制所有公网流量经由宝塔 Nginx HTTPS + 444 路径过滤
+      - "127.0.0.1:18080:8080"
+    volumes:
+      - ./data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+    cpus: "0.50"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
